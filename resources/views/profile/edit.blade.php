@@ -16,7 +16,7 @@
 </div>
 
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8" x-data="{
-    avatarPreview: '{{ $user->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&background=059669&color=fff' }}',
+    avatarPreview: '{{ $user->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&background=881337&color=fde98a' }}',
     updatePreview(event) {
         const file = event.target.files[0];
         if (file) {
@@ -25,13 +25,13 @@
     }
 }">
     <!-- Top User Overview Card -->
-    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-brand-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
-        <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="bg-velvet-burgundy rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-gold-400/30 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-gold-500/15 rounded-full blur-2xl pointer-events-none"></div>
 
-        <div class="flex items-center gap-5 text-center sm:text-left">
+        <div class="flex items-center gap-5 text-center sm:text-left relative">
             <div class="relative shrink-0">
-                <img :src="avatarPreview" alt="{{ $user->name }}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-brand-400 shadow-md">
-                <span class="absolute -bottom-2 -right-2 px-2 py-0.5 bg-brand-500 text-white text-[10px] font-bold rounded-lg uppercase tracking-wider">
+                <img :src="avatarPreview" alt="{{ $user->name }}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-gold-400 shadow-md">
+                <span class="absolute -bottom-2 -right-2 px-2 py-0.5 bg-gradient-to-r from-gold-400 to-gold-500 text-brand-950 text-[10px] font-extrabold rounded-lg uppercase tracking-wider shadow">
                     {{ $user->role }}
                 </span>
             </div>
@@ -39,22 +39,22 @@
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-white">{{ $user->name }}</h2>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1 flex items-center justify-center sm:justify-start gap-2">
+                <p class="text-xs sm:text-sm text-rose-100/80 mt-1 flex items-center justify-center sm:justify-start gap-2">
                     <span>{{ $user->email }}</span>
                     <span>&bull;</span>
                     <span>{{ $user->phone ?? 'Belum ada no WhatsApp' }}</span>
                 </p>
-                <p class="text-xs text-brand-300 mt-1">Bergabung sejak {{ $user->created_at->isoFormat('D MMMM Y') ?? $user->created_at->format('d M Y') }}</p>
+                <p class="text-xs text-gold-300 mt-1">Bergabung sejak {{ $user->created_at->isoFormat('D MMMM Y') ?? $user->created_at->format('d M Y') }}</p>
             </div>
         </div>
 
-        <div class="shrink-0 flex items-center gap-2">
+        <div class="shrink-0 flex items-center gap-2 relative">
             @if($user->isOwnerOrAdmin())
-                <a href="{{ route('owner.dashboard') }}" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition-all">
+                <a href="{{ route('owner.dashboard') }}" class="btn-gold-luxury px-4 py-2.5 font-extrabold text-xs rounded-xl shadow-sm">
                     Buka Panel Pemilik &rarr;
                 </a>
             @else
-                <a href="{{ route('bookings.index') }}" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition-all">
+                <a href="{{ route('bookings.index') }}" class="btn-gold-luxury px-4 py-2.5 font-extrabold text-xs rounded-xl shadow-sm">
                     Pesanan Saya &rarr;
                 </a>
             @endif

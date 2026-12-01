@@ -34,7 +34,7 @@
                     <a href="{{ route('chat.show', $conv) }}" class="block p-4 transition-colors {{ $isActive ? 'bg-white shadow-sm border-l-4 border-l-brand-600' : 'hover:bg-white/80' }}">
                         <div class="flex items-start gap-3">
                             <div class="relative flex-shrink-0">
-                                <img src="{{ $otherUser->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($otherUser->name) . '&background=059669&color=fff' }}" alt="{{ $otherUser->name }}" class="w-11 h-11 rounded-2xl object-cover border border-slate-200">
+                                <img src="{{ $otherUser->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($otherUser->name) . '&background=881337&color=fde98a' }}" alt="{{ $otherUser->name }}" class="w-11 h-11 rounded-2xl object-cover border border-gold-300/60">
                                 @if($otherUser->isVerified())
                                     <span class="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 text-sky-500 shadow-sm" title="User Terverifikasi (KYC)">
                                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
@@ -97,7 +97,7 @@
                 <div class="p-4 sm:px-6 border-b border-slate-200 bg-white flex items-center justify-between">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="relative flex-shrink-0">
-                            <img src="{{ $counterpart->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($counterpart->name) . '&background=059669&color=fff' }}" alt="{{ $counterpart->name }}" class="w-10 h-10 rounded-2xl object-cover border border-slate-200">
+                            <img src="{{ $counterpart->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($counterpart->name) . '&background=881337&color=fde98a' }}" alt="{{ $counterpart->name }}" class="w-10 h-10 rounded-2xl object-cover border border-gold-300/60">
                             @if($counterpart->isVerified())
                                 <span class="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 text-sky-500 shadow-sm" title="Terverifikasi KYC (Centang Biru)">
                                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>

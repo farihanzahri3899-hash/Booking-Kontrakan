@@ -3,31 +3,31 @@
 @section('title', 'Pusat Notifikasi Pemilik')
 
 @section('content')
-<div class="bg-slate-50 min-h-screen py-8">
+<div class="bg-[#faf7f5] min-h-screen py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Breadcrumb & Header -->
         <div class="mb-8">
             <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-3">
-                <a href="{{ route('home') }}" class="hover:text-brand-600 transition-colors">Beranda</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-700 transition-colors">Beranda</a>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                <a href="{{ route('owner.dashboard') }}" class="hover:text-brand-600 transition-colors">Panel Pemilik</a>
+                <a href="{{ route('owner.dashboard') }}" class="hover:text-brand-700 transition-colors">Panel Pemilik</a>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                <span class="text-slate-800 font-semibold">Notifikasi</span>
+                <span class="text-brand-900 font-semibold">Notifikasi</span>
             </nav>
 
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-                        <span>Pusat Notifikasi Booking</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-950 tracking-tight flex items-center gap-3">
+                        <span>Pusat Notifikasi Pemilik</span>
                         @if($unreadCount > 0)
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500 text-white shadow-sm shadow-rose-500/20">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gold-400 text-brand-950 shadow-sm">
                                 {{ $unreadCount }} Baru
                             </span>
                         @endif
                     </h1>
                     <p class="text-sm text-slate-600 mt-1">
-                        Pemberitahuan real-time setiap kali calon penyewa melakukan booking Rumah Kontrakan, Kost Eksklusif, Kontrakan Petakan, atau Paviliun Mandiri.
+                        Pemberitahuan real-time setiap kali calon penyewa melakukan booking atau melaporkan kendala kontrakan Anda.
                     </p>
                 </div>
 
@@ -36,15 +36,15 @@
                     @if($unreadCount > 0)
                         <form action="{{ route('owner.notifications.read-all') }}" method="POST">
                             @csrf
-                            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-sm transition-all hover:border-slate-400">
+                            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-brand-900 bg-white hover:bg-brand-50 border border-gold-300 rounded-xl shadow-sm transition-all">
                                 <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                 <span>Tandai Semua Sudah Dibaca</span>
                             </button>
                         </form>
                     @endif
 
-                    <a href="{{ route('owner.bookings.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm shadow-brand-600/30 transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <a href="{{ route('owner.bookings.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-gold-100 bg-brand-800 hover:bg-brand-900 rounded-xl shadow-sm border border-gold-400/30 transition-all">
+                        <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         <span>Kelola Semua Booking</span>
                     </a>
                 </div>
@@ -52,14 +52,14 @@
         </div>
 
         <!-- Filter Tabs -->
-        <div class="flex items-center gap-2 border-b border-slate-200 mb-6 pb-2">
-            <a href="{{ route('owner.notifications.index', ['filter' => 'all']) }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {{ $filter !== 'unread' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+        <div class="flex items-center gap-2 border-b border-stone-200 mb-6 pb-2">
+            <a href="{{ route('owner.notifications.index', ['filter' => 'all']) }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all {{ $filter !== 'unread' ? 'bg-brand-900 text-gold-200 shadow-sm' : 'text-slate-600 hover:text-brand-800 hover:bg-brand-50' }}">
                 Semua Notifikasi ({{ $totalCount }})
             </a>
-            <a href="{{ route('owner.notifications.index', ['filter' => 'unread']) }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 {{ $filter === 'unread' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+            <a href="{{ route('owner.notifications.index', ['filter' => 'unread']) }}" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 {{ $filter === 'unread' ? 'bg-brand-900 text-gold-200 shadow-sm' : 'text-slate-600 hover:text-brand-800 hover:bg-brand-50' }}">
                 <span>Belum Dibaca</span>
                 @if($unreadCount > 0)
-                    <span class="px-1.5 py-0.5 rounded-full text-xs font-bold {{ $filter === 'unread' ? 'bg-rose-500 text-white' : 'bg-rose-100 text-rose-700' }}">
+                    <span class="px-1.5 py-0.5 rounded-full text-xs font-bold {{ $filter === 'unread' ? 'bg-gold-400 text-brand-950' : 'bg-brand-100 text-brand-700' }}">
                         {{ $unreadCount }}
                     </span>
                 @endif

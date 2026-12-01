@@ -76,7 +76,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <a href="{{ route('bookings.show', $booking->booking_code) }}" class="px-4 py-2 bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs rounded-xl shadow-sm transition-colors text-center">
+                            <a href="{{ route('bookings.show', $booking->booking_code) }}" class="px-4 py-2 bg-brand-900 hover:bg-brand-700 text-gold-200 font-bold text-xs rounded-xl shadow-sm border border-gold-400/30 transition-colors text-center">
                                 Detail Faktur
                             </a>
 

@@ -3,30 +3,30 @@
 @section('title', 'Dashboard Pemilik Kontrakan')
 
 @section('content')
-<div class="bg-white border-b border-slate-200 py-6">
+<div class="bg-white border-b border-stone-200 py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-50 text-brand-700 border border-brand-200">Panel Kontrol Pemilik</span>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">Dashboard Pengelolaan</h1>
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-50 text-brand-700 border border-gold-300/70">Panel Kontrol Pemilik</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-950 tracking-tight mt-1">Dashboard Pengelolaan</h1>
                 <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pantau performa properti, booking sewa masuk, dan pendapatan Anda.</p>
             </div>
 
-            <div class="flex items-center gap-3">
-                <a href="{{ route('owner.notifications.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs rounded-xl shadow-sm border border-slate-200 transition-all">
-                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <div class="flex items-center gap-3 flex-wrap">
+                <a href="{{ route('owner.notifications.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white hover:bg-brand-50 text-brand-900 font-bold text-xs rounded-xl shadow-sm border border-gold-300 transition-all">
+                    <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                     <span>Notifikasi</span>
                     @if(!empty($navbarUnreadNotificationsCount) && $navbarUnreadNotificationsCount > 0)
-                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500 text-white">
+                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-brand-700 text-gold-200">
                             {{ $navbarUnreadNotificationsCount }}
                         </span>
                     @endif
                 </a>
-                <a href="{{ route('owner.properties.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all hover:scale-105">
+                <a href="{{ route('owner.properties.create') }}" class="btn-gold-luxury inline-flex items-center gap-2 px-4 py-2.5 font-extrabold text-xs rounded-xl shadow-sm hover:scale-105">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     <span>Tambah Kontrakan</span>
                 </a>
-                <a href="{{ route('owner.bookings.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-sm transition-all">
+                <a href="{{ route('owner.bookings.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-900 hover:bg-brand-800 text-gold-200 font-bold text-xs rounded-xl border border-gold-400/30 shadow-sm transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     <span>Daftar Booking ({{ $stats['pending_bookings'] }})</span>
                 </a>

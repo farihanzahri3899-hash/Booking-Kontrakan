@@ -233,16 +233,16 @@
                                 </div>
 
                                 <!-- Price & Action -->
-                                <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <div class="mt-5 pt-3 border-t border-stone-100 flex items-center justify-between">
                                     <div>
                                         <span class="block text-[10px] font-medium text-slate-400">Harga Sewa</span>
-                                        <span class="text-sm font-extrabold text-brand-600">
+                                        <span class="text-sm font-extrabold text-brand-700">
                                             {{ $property->formatted_price_month }}
                                         </span>
                                         <span class="text-[11px] text-slate-400">/bln</span>
                                     </div>
 
-                                    <a href="{{ route('properties.show', $property->slug) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-brand-600 transition-colors shadow-sm">
+                                    <a href="{{ route('properties.show', $property->slug) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-gold-200 bg-brand-900 hover:bg-brand-700 border border-gold-400/30 transition-colors shadow-sm">
                                         <span>Detail</span>
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                     </a>

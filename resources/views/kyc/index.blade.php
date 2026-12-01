@@ -21,21 +21,21 @@
 
     <!-- Status Banner -->
     @if($user->isVerified())
-        <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-emerald-500/20 mb-8 flex flex-col sm:flex-row items-center gap-6">
-            <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center flex-shrink-0">
-                <svg class="w-10 h-10 text-white fill-current" viewBox="0 0 20 20">
+        <div class="bg-velvet-burgundy rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-gold-400/40 mb-8 flex flex-col sm:flex-row items-center gap-6">
+            <div class="w-16 h-16 rounded-2xl bg-gold-400/20 border border-gold-400/40 backdrop-blur flex items-center justify-center flex-shrink-0">
+                <svg class="w-10 h-10 text-gold-300 fill-current" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
             </div>
             <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/30 text-white mb-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-400 text-brand-950 mb-1">
                     Akun Terverifikasi Resmi
                 </span>
                 <h2 class="text-xl font-extrabold text-white">Selamat, Identitas Anda Telah Terverifikasi!</h2>
-                <p class="text-xs sm:text-sm text-emerald-50 mt-1 leading-relaxed">
-                    Lencana centang biru telah aktif pada profil, ulasan, dan listing Anda. Tipe Identitas: <strong>{{ strtoupper($user->kyc_id_type) }}</strong> (No: {{ $user->kyc_id_number }}).
+                <p class="text-xs sm:text-sm text-rose-100/85 mt-1 leading-relaxed">
+                    Lencana terverifikasi telah aktif pada profil, ulasan, dan listing Anda. Tipe Identitas: <strong>{{ strtoupper($user->kyc_id_type) }}</strong> (No: {{ $user->kyc_id_number }}).
                 </p>
-                <p class="text-[11px] text-emerald-100 mt-2">Diverifikasi pada: {{ $user->kyc_verified_at ? $user->kyc_verified_at->isoFormat('D MMMM Y') : 'Aktif' }}</p>
+                <p class="text-[11px] text-gold-300 mt-2">Diverifikasi pada: {{ $user->kyc_verified_at ? $user->kyc_verified_at->isoFormat('D MMMM Y') : 'Aktif' }}</p>
             </div>
         </div>
     @elseif($user->isKycPending())

@@ -8,38 +8,38 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                    <svg class="w-3.5 h-3.5 fill-current text-indigo-600" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-900 text-gold-300 border border-gold-400/40">
+                    <svg class="w-3.5 h-3.5 fill-current text-gold-300" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                     Pusat Verifikasi KYC
                 </span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Validasi Identitas Digital (Centang Biru)
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-950 tracking-tight">
+                Validasi Identitas Digital (Verified User)
             </h1>
             <p class="text-sm text-slate-600 mt-1">
-                Periksa kesesuaian KTP / KTM pengguna dan berikan centang biru resmi untuk menjamin keamanan transaksi.
+                Periksa kesesuaian KTP / KTM pengguna dan berikan lencana verifikasi resmi untuk menjamin keamanan transaksi.
             </p>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors">
+            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gold-300 bg-white text-xs font-bold text-brand-900 hover:bg-brand-50 transition-colors">
                 &larr; Dashboard Admin
             </a>
         </div>
     </div>
 
     <!-- Filter Tabs -->
-    <div class="flex flex-wrap items-center gap-2 mb-6 pb-2 border-b border-slate-200">
-        <a href="{{ route('admin.kyc.index', ['status' => 'pending']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'pending' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+    <div class="flex flex-wrap items-center gap-2 mb-6 pb-2 border-b border-stone-200">
+        <a href="{{ route('admin.kyc.index', ['status' => 'pending']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'pending' ? 'bg-gold-500 text-brand-950 shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50 border border-stone-200' }}">
             Menunggu Verifikasi ({{ $counts['pending'] }})
         </a>
-        <a href="{{ route('admin.kyc.index', ['status' => 'verified']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'verified' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+        <a href="{{ route('admin.kyc.index', ['status' => 'verified']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'verified' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50 border border-stone-200' }}">
             Terverifikasi ({{ $counts['verified'] }})
         </a>
-        <a href="{{ route('admin.kyc.index', ['status' => 'rejected']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'rejected' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+        <a href="{{ route('admin.kyc.index', ['status' => 'rejected']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'rejected' ? 'bg-brand-700 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50 border border-stone-200' }}">
             Ditolak ({{ $counts['rejected'] }})
         </a>
-        <a href="{{ route('admin.kyc.index', ['status' => 'all']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200' }}">
+        <a href="{{ route('admin.kyc.index', ['status' => 'all']) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-colors {{ $status === 'all' ? 'bg-brand-900 text-gold-200 shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50 border border-stone-200' }}">
             Semua Riwayat ({{ $counts['all'] }})
         </a>
     </div>
@@ -71,7 +71,7 @@
                             <tr class="hover:bg-slate-50/70 transition-colors">
                                 <td class="py-4 px-5">
                                     <div class="flex items-center gap-3">
-                                        <img src="{{ $u->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($u->name) . '&background=059669&color=fff' }}" class="w-10 h-10 rounded-xl object-cover border border-slate-200 flex-shrink-0">
+                                        <img src="{{ $u->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($u->name) . '&background=881337&color=fde98a' }}" class="w-10 h-10 rounded-xl object-cover border border-gold-300/60 flex-shrink-0">
                                         <div>
                                             <p class="font-bold text-slate-900 text-xs">{{ $u->name }}</p>
                                             <p class="text-[11px] text-slate-600">{{ $u->email }}</p>

@@ -4,6 +4,29 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-50: #fdf2f4;
+    --color-brand-100: #fce7eb;
+    --color-brand-200: #f9d0d9;
+    --color-brand-300: #f4a9ba;
+    --color-brand-400: #e97693;
+    --color-brand-500: #b91c48;
+    --color-brand-600: #881337;
+    --color-brand-700: #700e2c;
+    --color-brand-800: #590b23;
+    --color-brand-900: #43071a;
+    --color-brand-950: #28030f;
+
+    --color-gold-50: #fefce8;
+    --color-gold-100: #fef7c3;
+    --color-gold-200: #fde98a;
+    --color-gold-300: #fbd54d;
+    --color-gold-400: #f0bc24;
+    --color-gold-500: #d4af37;
+    --color-gold-600: #b58918;
+    --color-gold-700: #8f6512;
+    --color-gold-800: #755016;
+    --color-gold-900: #634218;
+    --color-gold-950: #382209;
 }

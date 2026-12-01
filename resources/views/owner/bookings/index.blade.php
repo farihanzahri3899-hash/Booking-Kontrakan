@@ -43,7 +43,7 @@
 
         <form action="{{ route('owner.bookings.index') }}" method="GET" class="flex items-center gap-2">
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari kode atau nama..." class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
-            <button type="submit" class="px-3 py-1.5 bg-slate-900 text-white font-bold text-xs rounded-xl">Cari</button>
+            <button type="submit" class="px-3 py-1.5 bg-brand-900 hover:bg-brand-700 text-gold-200 font-bold text-xs rounded-xl">Cari</button>
         </form>
     </div>
 

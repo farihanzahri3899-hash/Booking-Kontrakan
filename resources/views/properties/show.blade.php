@@ -214,9 +214,9 @@
             </div>
 
             <!-- Owner Profile Card -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="bg-white rounded-2xl border border-gold-300/70 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-4 text-center sm:text-left">
-                    <img src="{{ $property->user->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($property->user->name) . '&background=059669&color=fff' }}" alt="{{ $property->user->name }}" class="w-16 h-16 rounded-full object-cover border-2 border-brand-500 shadow-sm">
+                    <img src="{{ $property->user->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($property->user->name) . '&background=881337&color=fde98a' }}" alt="{{ $property->user->name }}" class="w-16 h-16 rounded-full object-cover border-2 border-gold-500 shadow-sm">
                     <div>
                         <div class="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
                             <h3 class="text-base font-bold text-slate-900">{{ $property->user->name }}</h3>
@@ -274,7 +274,7 @@
                         <div class="py-5 first:pt-0 last:pb-0" x-data="{ replyOpen: false }">
                             <div class="flex items-center justify-between mb-2">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $review->user->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($review->user->name) . '&background=059669&color=fff' }}" alt="{{ $review->user->name }}" class="w-9 h-9 rounded-full object-cover border border-slate-200">
+                                    <img src="{{ $review->user->avatar ?? 'https://ui-avatars.com/api/?name=' . urlencode($review->user->name) . '&background=881337&color=fde98a' }}" alt="{{ $review->user->name }}" class="w-9 h-9 rounded-full object-cover border border-gold-300/70">
                                     <div>
                                         <div class="flex items-center gap-1.5">
                                             <p class="text-sm font-bold text-slate-900">{{ $review->user->name }}</p>
@@ -361,7 +361,7 @@
                                     <label class="block text-xs font-bold text-slate-700 mb-1">Pengalaman / Ulasan Anda</label>
                                     <textarea name="comment" rows="3" placeholder="Ceritakan bagaimana kebersihan, keramahan pemilik, dan kenyamanan lingkungan kontrakan..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
                                 </div>
-                                <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-brand-600 text-white font-bold text-xs rounded-xl shadow-sm transition-colors">
+                                <button type="submit" class="px-4 py-2 bg-brand-900 hover:bg-brand-700 text-gold-200 font-bold text-xs rounded-xl shadow-sm transition-colors">
                                     Kirim Ulasan
                                 </button>
                             </form>
@@ -373,17 +373,17 @@
 
         <!-- Right Column: Interactive Booking Card (4 Cols) -->
         <div class="lg:col-span-4">
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-7 sticky top-28 space-y-6">
+            <div class="bg-white rounded-3xl border border-gold-300/80 shadow-xl shadow-brand-950/5 p-6 sm:p-7 sticky top-28 space-y-6">
                 <!-- Price Header -->
-                <div class="pb-5 border-b border-slate-100">
+                <div class="pb-5 border-b border-stone-100">
                     <span class="text-xs font-semibold text-slate-400">Harga Sewa</span>
                     <div class="flex items-baseline gap-1.5 mt-1">
-                        <span class="text-2xl sm:text-3xl font-extrabold text-brand-600">{{ $property->formatted_price_month }}</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-brand-700">{{ $property->formatted_price_month }}</span>
                         <span class="text-xs text-slate-500 font-medium">/ bulan</span>
                     </div>
 
                     @if($property->price_per_year)
-                        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+                        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-50 text-gold-800 text-xs font-semibold border border-gold-300">
                             <span>Sewa Tahunan: {{ $property->formatted_price_year }} (Hemat!)</span>
                         </div>
                     @endif
@@ -483,11 +483,11 @@
 
                         <!-- Submit Button -->
                         @auth
-                            <button type="submit" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-brand-600/30 transition-all hover:scale-[1.02]">
+                            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-brand-800 via-brand-700 to-brand-800 hover:from-brand-900 hover:to-brand-700 text-gold-100 font-extrabold text-sm rounded-2xl shadow-lg shadow-brand-900/25 border border-gold-400/40 transition-all hover:scale-[1.02]">
                                 Ajukan Booking Sekarang
                             </button>
                         @else
-                            <a href="{{ route('login') }}" class="w-full inline-flex items-center justify-center py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-brand-600/30 transition-all hover:scale-[1.02]">
+                            <a href="{{ route('login') }}" class="w-full inline-flex items-center justify-center py-3.5 bg-gradient-to-r from-brand-800 via-brand-700 to-brand-800 hover:from-brand-900 hover:to-brand-700 text-gold-100 font-extrabold text-sm rounded-2xl shadow-lg shadow-brand-900/25 border border-gold-400/40 transition-all hover:scale-[1.02]">
                                 Masuk untuk Booking
                             </a>
                         @endauth
